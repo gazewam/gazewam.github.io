@@ -1,3 +1,266 @@
-<!doctype html><meta charset="utf-8"><title>GazeWAM</title>
-<h1>GazeWAM: Intent-Aware Egocentric World Action Models</h1>
-<p>Project page, code and models coming soon.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GazeWAM: Intent-Aware Egocentric World Action Models</title>
+  <meta name="description" content="GazeWAM reads natural eye gaze to forecast the next 2 s of egocentric video and head and wrist motion.">
+  <meta property="og:title" content="GazeWAM: Intent-Aware Egocentric World Action Models">
+  <meta property="og:description" content="People look at an object before they reach for it. GazeWAM uses their eye gaze to predict what they will do next.">
+  <meta property="og:image" content="static/videos/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top"><span class="dot dot-gaze"></span>GazeWAM</a>
+    <div class="nav-links">
+      <a href="#examples">Examples</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#video">Video</a>
+      <a href="#resources">Code</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <h1 class="title"><span class="title-name">GazeWAM:</span> Intent-Aware Egocentric<br class="br-wide"> World Action Models</h1>
+    <p class="authors" id="authors"></p>
+    <p class="affiliations" id="affiliations"></p>
+    <div class="links" id="links"></div>
+
+    <p class="tagline"><span>People usually look at an object before their hand reaches it.</span> <span>GazeWAM reads intent from natural <span class="hl-gaze">eye gaze</span> to forecast what they will do next.</span></p>
+
+    <figure class="compare" id="hero-compare" data-phase="future">
+      <div class="compare-row compare-groups">
+        <span class="group group-in"><span><b>Input</b> <em>past 0.75&nbsp;s</em></span></span>
+        <span class="group group-out"><span><b>Output</b> <em>generated next 2&nbsp;s</em></span></span>
+      </div>
+      <div class="compare-row compare-labels">
+        <span class="lab-in">Past video, motion + eye gaze</span>
+        <span class="lab-ours">With gaze <em>(GazeWAM)</em></span>
+        <span class="lab-base">Without gaze <em>(BaseWAM)</em></span>
+      </div>
+      <div class="compare-frame">
+        <svg class="clip-defs" aria-hidden="true"><clipPath id="hero-panes" clipPathUnits="objectBoundingBox"><rect width=".30811" height="1" rx=".00676" ry=".02193"/><rect x=".37297" width=".30811" height="1" rx=".00676" ry=".02193"/><rect x=".69189" width=".30811" height="1" rx=".00676" ry=".02193"/></clipPath></svg>
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="static/videos/hero.jpg">
+          <source src="static/videos/hero.mp4" type="video/mp4">
+        </video>
+        <svg class="compare-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M3 12h40M33 3l10 9-10 9"/></svg>
+      </div>
+      <div class="compare-row compare-time" aria-hidden="true">
+        <span class="track track-past"><i></i></span>
+        <span class="now-tick"></span>
+        <span class="track track-future"><i></i></span>
+        <span class="t-start">&minus;0.75&nbsp;s</span>
+        <span class="t-now">now</span>
+        <span class="t-end">+2&nbsp;s</span>
+      </div>
+      <figcaption>
+        <div class="compare-legend"><span><svg class="ico" viewBox="0 0 30 16" aria-hidden="true"><polyline points="3,12 10,9 17,10 24,6" fill="none" stroke="#1fa25a" stroke-width="2"/><circle cx="3" cy="12" r="2" fill="#1fa25a"/><circle cx="10" cy="9" r="2" fill="#1fa25a"/><circle cx="17" cy="10" r="2" fill="#1fa25a"/><circle cx="24" cy="6" r="4.2" fill="none" stroke="#1fa25a" stroke-width="1.6"/><circle cx="24" cy="6" r="2" fill="#1fa25a"/></svg>Eye gaze (input)</span><span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="#d9a400" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="7" width="11" height="11"/><path d="M2 7l5-5h11v11l-5 5M13 7l5-5"/></g></svg>Target: the object used next (not an input)</span></div>
+        <p class="compare-note"><span><i class="bar bar-ours"></i><b>GazeWAM</b> generates the next 2&nbsp;s of video and motion from only the past 0.75&nbsp;s of egocentric video, head and wrist motion, and <span class="hl-gaze">gaze</span>, without narrations of future actions.</span><span><i class="bar bar-base"></i><b>BaseWAM</b> is the same model <em>without</em> the gaze input. All clips come from unseen locations.</span></p>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="cards3">
+        <div class="card idea">
+          <div class="idea-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+          <h3>Gaze as an intent cue</h3>
+          <p>Where a person looks indicates which object they will act on next.</p>
+        </div>
+        <div class="card idea">
+          <div class="idea-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l5 3-5 3z"/><path d="M7 20h10"/></svg></div>
+          <h3>Joint video and motion forecast</h3>
+          <p>From 0.75&nbsp;s of past video, head and wrist motion, and gaze, GazeWAM generates the next 2&nbsp;s of video and motion.</p>
+        </div>
+        <div class="card idea">
+          <div class="idea-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+          <h3>No future narration</h3>
+          <p>GazeWAM sees only the past, with no instructions, goals, or narrations of future actions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="examples">
+    <div class="container">
+      <h2>Examples</h2>
+      <p class="lead">Test clips at locations unseen in training.</p>
+
+      <div class="tabs" role="tablist" id="demo-tabs">
+        <button class="tab is-active" role="tab" data-group="which" aria-selected="true">Gaze vs. no gaze</button>
+        <button class="tab" role="tab" data-group="words" aria-selected="false">Gaze vs. future narration</button>
+      </div>
+      <p class="tab-note" id="demo-note"></p>
+
+      <div class="player card">
+        <div class="video-frame">
+          <video id="demo-video" controls muted playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="thumbs" id="demo-thumbs"></div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="container">
+      <h2>Method</h2>
+      <p class="lead">GazeWAM builds on Cosmos&nbsp;3. Its reasoner and its generator both read gaze, in complementary ways.</p>
+      <figure class="figure card">
+        <img src="static/images/method.png" alt="GazeWAM architecture">
+      </figure>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><p><b>Gaze crops</b> show the frozen reasoner <em>what</em> the person looks at.</p></div>
+        <div class="step"><span class="step-n">2</span><p><b>Gaze tokens</b> show the generator <em>where</em> it is in the frames.</p></div>
+        <div class="step"><span class="step-n">3</span><p>The generator jointly denoises <b>future video and head and wrist motion</b>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="results">
+    <div class="container">
+      <h2>Results</h2>
+      <p class="lead">GazeWAM compared with BaseWAM, the same model without gaze, at unseen locations.</p>
+
+      <div class="kpis">
+        <div class="kpi">
+          <p class="kpi-value">+8.1<span>pts</span></p>
+          <p class="kpi-label">correct reaches when &ge;3 other objects are closer to the hand</p>
+          <p class="kpi-sub">53.9% &rarr; 61.9%</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-value">&minus;3.5<span>pts</span></p>
+          <p class="kpi-label">false reaches toward objects only looked at</p>
+          <p class="kpi-sub">14.7% &rarr; 11.1%</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-value">&minus;15<span>%</span></p>
+          <p class="kpi-label">more realistic motion</p>
+          <p class="kpi-sub">motion FID 27.2 &rarr; 23.1</p>
+        </div>
+        <div class="kpi">
+          <p class="kpi-value">&minus;7<span>%</span></p>
+          <p class="kpi-label">more realistic video</p>
+          <p class="kpi-sub">FVD 78.4 &rarr; 73.1</p>
+        </div>
+      </div>
+
+      <div class="charts">
+        <figure class="card chart-card">
+          <figcaption><h3>Larger gains in harder cases</h3><p>Correct reaches (%) by the number of other objects closer to the hand than the target</p></figcaption>
+          <div class="chart" id="chart-dumbbell" role="img" aria-label="Correct reaches rise from 66.1 to 70.5 over all clips, 58.3 to 64.9 with at least one closer object, and 53.9 to 61.9 with at least three."></div>
+          <div class="chart-legend"><span><i class="key key-base"></i>BaseWAM (without gaze)</span><span><i class="key key-ours"></i>GazeWAM (with gaze)</span></div>
+        </figure>
+        <figure class="card chart-card">
+          <figcaption><h3>Comparison with baselines</h3><p>Correct reaches (%) with &ge;3 closer objects; all methods except BaseWAM receive gaze</p></figcaption>
+          <div class="chart" id="chart-methods" role="img" aria-label="Correct reaches in hard cases: GazeWAM 61.9, BaseWAM 53.9, UniEgoMotion 50.1, pi0.5 47.5, GazeMotion 42.7, STAformer 39.2, VLM reasoner 35.5."></div>
+        </figure>
+      </div>
+
+      <div class="cards2 findings">
+        <div class="card finding">
+          <p class="finding-num">2.5&times;</p>
+          <p><b>The forecast follows the gaze.</b> Fixating the past gaze on another visible object makes GazeWAM pick that object 2.5&times; as often.</p>
+        </div>
+        <div class="card finding">
+          <p class="finding-num">70.5%<span>vs.</span>71.3%</p>
+          <p><b>Close to being told the future.</b> Seeing only the past, GazeWAM picks the right object almost as often as TextWAM, which reads a narration of future actions.</p>
+        </div>
+      </div>
+
+      <details class="table-view">
+        <summary>All numbers</summary>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Method</th><th>Gaze</th><th>Correct reach: all</th><th>&ge;1 closer</th><th>&ge;3 closer</th><th>False reach</th><th>Motion FID</th><th>FVD</th></tr></thead>
+          <tbody>
+            <tr><td>GazeMotion</td><td>&check;</td><td>54.3</td><td>48.0</td><td>42.7</td><td>5.4</td><td>95.8</td><td>&ndash;</td></tr>
+            <tr><td>UniEgoMotion</td><td>&check;</td><td>61.6</td><td>54.6</td><td>50.1</td><td>12.9</td><td>32.4</td><td>&ndash;</td></tr>
+            <tr><td>&pi;<sub>0.5</sub></td><td>&check;</td><td>59.4</td><td>51.5</td><td>47.5</td><td>8.9</td><td>56.7</td><td>&ndash;</td></tr>
+            <tr><td>STAformer</td><td>&check;</td><td>43.5</td><td>42.8</td><td>39.2</td><td>13.8</td><td>&ndash;</td><td>&ndash;</td></tr>
+            <tr><td>VLM reasoner</td><td>&check;</td><td>53.3</td><td>44.2</td><td>35.5</td><td>45.8</td><td>&ndash;</td><td>&ndash;</td></tr>
+            <tr><td>BaseWAM</td><td></td><td>66.1</td><td>58.3</td><td>53.9</td><td>14.7</td><td>27.2</td><td>78.4</td></tr>
+            <tr class="row-ours"><td>GazeWAM (ours)</td><td>&check;</td><td>70.5</td><td>64.9</td><td>61.9</td><td>11.1</td><td>23.1</td><td>73.1</td></tr>
+          </tbody>
+        </table></div>
+        <p class="fineprint">Correct reach (R&amp;C@25): a predicted wrist comes within 25&nbsp;cm of the target, and the target is the object the wrists get closest to (1,245 look-then-touch clips). False reach: a wrist comes within 25&nbsp;cm of an object that is only looked at (516 clips). Hard cases: &ge;3 other objects closer to the hand than the target. Motion FID &times;100.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="video">
+    <div class="container">
+      <h2>Video</h2>
+      <div class="video-frame card">
+        <video controls playsinline preload="none" poster="static/videos/overview.jpg">
+          <source src="static/videos/overview.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="abstract">
+    <div class="container narrow">
+      <h2>Abstract</h2>
+      <p class="abstract">
+        Anticipating human actions can support proactive assistance from smart glasses and collaborative robots. Egocentric world action
+        models (WAMs) jointly predict what a person will see and how they will move next. Without a stated goal, past video and motion can
+        leave the upcoming interaction ambiguous. Wearers cannot be expected to state each upcoming action, but they usually look at an
+        object before their hand reaches it. Yet egocentric WAMs have largely ignored gaze. We introduce GazeWAM, to our knowledge the first
+        egocentric WAM that reads intent from natural gaze. From 0.75&nbsp;s of past video, head and wrist motion, and gaze, it generates the
+        next 2&nbsp;s of video and motion. Gaze-centered crops provide semantic context through a frozen vision-language reasoner, while
+        spatially grounded gaze tokens condition the generator. To test whether forecasts follow intent, we propose a decision-level
+        evaluation at unseen Nymeria locations: it checks whether the predicted hand reaches the intended object, and whether it holds back
+        from objects only looked at. Adding gaze raises correct reaches by 8.1 points when three or more other objects are closer to the
+        hand, lowers false reaches, and makes generated motion and video more realistic. Seeing only the past, GazeWAM achieves
+        target-reaching performance close to that of the same model given narrations of future actions.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="resources">
+    <div class="container">
+      <h2>Code, models and paper</h2>
+      <div class="resources" id="resource-grid">
+        <a class="resource card" data-link="paper"><span class="ricon ricon-arxiv" data-icon="arxiv"></span><h4>Paper</h4><p>arXiv</p><span class="status"></span></a>
+        <a class="resource card" data-link="code"><span class="ricon" data-icon="github"></span><h4>Code</h4><p>GitHub</p><span class="status"></span></a>
+        <a class="resource card" data-link="models"><span class="ricon" data-icon="hf"></span><h4>Models</h4><p>Hugging Face</p><span class="status"></span></a>
+        <a class="resource card" data-link="data"><span class="ricon" data-icon="data"></span><h4>Data splits</h4><p>From public Nymeria</p><span class="status"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="bibtex">
+    <div class="container narrow">
+      <div class="bib-head"><h2>BibTeX</h2><button class="btn btn-ghost" id="copy-bib" type="button">Copy</button></div>
+      <pre class="bib"><code id="bib-code"></code></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Built on the public <a href="https://www.projectaria.com/datasets/nymeria/">Nymeria</a> dataset.</p>
+  </div>
+</footer>
+
+<script src="static/js/config.js"></script>
+<script src="static/js/clips.js"></script>
+<script src="static/js/icons.js"></script>
+<script src="static/js/main.js"></script>
+</body>
+</html>
