@@ -34,8 +34,10 @@
       if (i < CFG.authors.length - 1) authors.append(document.createTextNode(", "));
     });
     CFG.affiliations.forEach((name, i) => {
-      if (multi) affs.append(el("sup", { text: String(i + 1) }));
-      affs.append(document.createTextNode(name + (i < CFG.affiliations.length - 1 ? "    " : "")));
+      const aff = el("span", { class: "aff" });
+      if (multi) aff.append(el("sup", { text: String(i + 1) }));
+      aff.append(document.createTextNode(name));
+      affs.append(aff);
     });
   }
 

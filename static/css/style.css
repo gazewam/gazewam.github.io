@@ -77,7 +77,9 @@ h4 { font-size: 16px; margin: 0 0 4px; }
 @media (max-width: 760px) { .title .br-wide { display: none; } }
 .authors { font-size: 17px; margin: 0 0 4px; }
 .authors a { text-decoration: none; border-bottom: 1px solid var(--line); }
-.affiliations { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+.affiliations { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+.affiliations .aff { white-space: nowrap; }
+.affiliations .aff + .aff { margin-left: 1.6em; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600;
   text-decoration: none; background: var(--ink); color: #fff; border: 1px solid var(--ink); transition: transform .15s, background .15s; cursor: pointer; }
