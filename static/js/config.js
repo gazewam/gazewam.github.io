@@ -5,7 +5,7 @@ window.GAZEWAM_CONFIG = {
     paper: null, // arXiv abstract page, e.g. "https://arxiv.org/abs/XXXX.XXXXX"
     code: "https://github.com/facebookresearch/GazeWAM",
     models: null, // Hugging Face model page: "https://huggingface.co/facebook/GazeWAM" once it is public
-    data: null, // data splits / test-clip specifications (released with the code)
+    data: "https://github.com/facebookresearch/GazeWAM/blob/main/docs/DATA.md", // data splits and the NymeriaPlus rebuild
     video: "#video", // the video on this page; may become a YouTube link
   },
   // Empty lists hide the author block. Example:
