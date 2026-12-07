@@ -2,7 +2,7 @@
 // icon, points nowhere, and carries a small "soon" tag. Paste the real URL when the item is released.
 window.GAZEWAM_CONFIG = {
   links: {
-    paper: null, // arXiv abstract page, e.g. "https://arxiv.org/abs/XXXX.XXXXX"
+    paper: "https://arxiv.org/abs/2612.06653",
     code: "https://github.com/facebookresearch/GazeWAM",
     models: null, // Hugging Face model page: "https://huggingface.co/facebook/GazeWAM" once it is public
     data: "https://github.com/facebookresearch/GazeWAM/blob/main/docs/DATA.md", // data splits and the NymeriaPlus rebuild
@@ -21,7 +21,7 @@ window.GAZEWAM_CONFIG = {
   bibtex: `@article{wu2026gazewam,
   title   = {GazeWAM: Intent-Aware Egocentric World Action Models},
   author  = {Wu, Dongze and Ma, Lingni and Xie, Yao and Behrooz, Ali and Lu, Conny},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.06653},
   year    = {2026}
 }`,
 };
